@@ -15,12 +15,16 @@ local resurrect_dir = wezterm.home_dir .. "/.local/state/wezterm/resurrect/"
 resurrect.state_manager.change_state_save_dir(resurrect_dir)
 local open_workspaces_file = resurrect_dir .. "open_workspaces"
 
-local restore_opts = {
-	spawn_in_workspace = true,
-	relative = true,
-	restore_text = true,
-	on_pane_restore = resurrect.tab_state.default_on_pane_restore,
-}
+-- NOTE: restore_workspace は opts.window / tab / pane を書き換えるため、
+-- 使い回すと2つ目以降の workspace が前のウィンドウに復元されてしまう。毎回新しく作ること。
+local function restore_opts()
+	return {
+		spawn_in_workspace = true,
+		relative = true,
+		restore_text = true,
+		on_pane_restore = resurrect.tab_state.default_on_pane_restore,
+	}
+end
 
 -- 開いている全 workspace を保存し、名前の一覧を書き出す(1行目はアクティブな workspace)
 local function save_all_workspaces()
@@ -64,7 +68,7 @@ local function restore_all_workspaces()
 		local ok, err = pcall(function()
 			local state = resurrect.state_manager.load_state(name, "workspace")
 			if state.window_states and #state.window_states > 0 then
-				resurrect.workspace_state.restore_workspace(state, restore_opts)
+				resurrect.workspace_state.restore_workspace(state, restore_opts())
 				restored = true
 			end
 		end)
@@ -97,7 +101,7 @@ local keys = {
 				id = string.match(id, "([^/]+)$")
 				id = string.match(id, "(.+)%..+$")
 				local state = resurrect.state_manager.load_state(id, "workspace")
-				resurrect.workspace_state.restore_workspace(state, restore_opts)
+				resurrect.workspace_state.restore_workspace(state, restore_opts())
 				win:perform_action(act.SwitchToWorkspace({ name = id }), pane)
 			end, { ignore_windows = true, ignore_tabs = true })
 		end),
