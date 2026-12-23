@@ -14,6 +14,7 @@ ln -sf "$PWD/shell/zshrc" ~/.zshrc
 ln -sf "$PWD/config/starship.toml" ~/.config/starship.toml
 ln -sf "$PWD/config/wezterm/wezterm.lua" ~/.config/wezterm/wezterm.lua
 ln -sf "$PWD/config/wezterm/keybinds.lua" ~/.config/wezterm/keybinds.lua
+ln -sf "$PWD/config/wezterm/workspace_resurrect.lua" ~/.config/wezterm/workspace_resurrect.lua
 ln -sf "$PWD/.gitconfig" ~/.gitconfig
 ln -sf "$PWD/config/mise/config.toml" ~/.config/mise/config.toml
 ln -sf "$PWD/config/mise/default-gems" ~/.default-gems

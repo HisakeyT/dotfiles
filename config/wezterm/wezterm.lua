@@ -69,4 +69,9 @@ config.keys = keybinds.keys
 config.key_tables = keybinds.key_tables
 config.leader = keybinds.leader
 
+----------------------------------------------------
+-- resurrect (workspace の保存・復元) -> workspace_resurrect.lua
+----------------------------------------------------
+require("workspace_resurrect").apply_to_config(config)
+
 return config
